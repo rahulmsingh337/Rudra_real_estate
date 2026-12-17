@@ -3,6 +3,8 @@
   const S = window.SITE || {}, q = s => document.querySelector(s);
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  if (S.address && String(S.address).trim()) { const a = q('#addr'); if (a) a.textContent = String(S.address).trim(); }
+
   if (Array.isArray(S.stats) && S.stats.length) {
     const st = q('.stats');
     if (st) st.innerHTML = S.stats.map(x => '<div><b>' + esc(x.value) + '</b><span>' + esc(x.label) + '</span></div>').join('');

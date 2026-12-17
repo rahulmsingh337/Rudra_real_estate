@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme/banner.svg" alt="Rudra Real Estate: a cinematic, scroll-driven website for Noida real estate" width="100%">
+  <img src="assets/readme/banner.svg" alt="Rudra Real Estate: a cinematic, scroll-driven website for Gurgaon real estate" width="100%">
 </p>
 
 <p align="center">
@@ -9,7 +9,7 @@
   <img alt="Deploy" src="https://img.shields.io/badge/deploy-Vercel-0f1b2d?style=for-the-badge&labelColor=06111f">
 </p>
 
-<p align="center"><b>Find the right property in Noida.</b><br>Marketing site for <b>Rudra Real Estate</b>. Buy, sell, rent and invest with local experts, clear costs and complete paperwork support.</p>
+<p align="center"><b>Find the right property in Gurgaon.</b><br>Marketing site for <b>Rudra Real Estate</b>. Buy, sell, rent and invest with local experts, clear costs and complete paperwork support.</p>
 
 <p align="center"><img src="assets/readme/divider.svg" alt="" width="100%"></p>
 
@@ -118,9 +118,9 @@ Yellow is reserved for the main actions and highlights.
 
 ## Dynamic text
 
-- The hero headline rotates its key word (property, home, plot, office, investment, rental) with a slide-up mask. Screen readers get the static line "Find the right property in Noida."
+- The hero headline rotates its key word (property, home, plot, office, investment, rental) with a slide-up mask. Screen readers get the static line "Find the right property in Gurgaon."
 - The statement under the problem section lights up word by word as you scroll.
-- Stats count up, section headings reveal word by word, and a light sweep crosses "Noida."
+- Stats count up, section headings reveal word by word, and a light sweep crosses "Gurgaon."
 
 ## Accessibility and motion
 
@@ -136,6 +136,7 @@ Edit **`js/config.js`**:
 
 | Setting | What it does |
 | --- | --- |
+| `address` | Office address shown under "Visit". Empty shows just "Gurgaon, Haryana". |
 | `rera` | RERA registration number. Empty hides it; filled, it shows under the stats and in the footer. |
 | `stats` | `null` keeps the current figures. Provide verified figures to replace them. |
 | `photos` | Project photos. With 3 or more, a "Projects" gallery appears automatically. Prepare files with `python3 scripts/optimize-photos.py path/to/originals`. See `assets/photos/README.md`. |
@@ -163,4 +164,4 @@ If nothing is configured, or sending fails, the visitor gets a "Continue on What
 
 <p align="center"><img src="assets/readme/divider.svg" alt="" width="100%"></p>
 
-<p align="center"><sub>Rudra Real Estate. Commercial - 01, First Floor, Shop No. 19, Paras Tierea, Sector 137, Noida.</sub></p>
+<p align="center"><sub>Rudra Real Estate. Gurgaon, Haryana.</sub></p>

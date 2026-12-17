@@ -41,6 +41,8 @@ qa('.modules h2,.value h2,.final h2').forEach(h=>{
   const txt=h.textContent.trim();h.setAttribute('aria-label',txt);h.innerHTML=txt.split(/\s+/).map(w=>'<span class="w" aria-hidden="true"><span>'+w+'</span></span>').join(' ');
   gsap.from(h.querySelectorAll('.w>span'),{yPercent:115,duration:.9,ease:'power3.out',stagger:.05,scrollTrigger:{trigger:h,start:'top 85%'}});
 });
+/* closing block rises out of a blur, one piece after another */
+gsap.from('.final .fsub,.final .ctas,.final .contact',{opacity:0,filter:'blur(10px)',y:26,duration:.8,ease:'power3.out',stagger:.12,scrollTrigger:{trigger:'.final h2',start:'top 75%'}});
 /* count-up */
 qa('.stats b').forEach(b=>{
   const m=b.textContent.match(/(\d+)(.*)/);if(!m)return;const o={n:0},end=+m[1];
