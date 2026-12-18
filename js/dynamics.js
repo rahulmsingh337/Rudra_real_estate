@@ -32,10 +32,6 @@ if(qa('.sw').length){
   gsap.set('.sw',{opacity:.16});
   gsap.to('.sw',{opacity:1,stagger:.3,duration:1,ease:'none',scrollTrigger:{trigger:'.bright',start:'top 82%',end:'bottom 48%',scrub:true}});
 }
-/* hero scroll parallax */
-gsap.to('#heroCv',{yPercent:14,scale:1.08,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-gsap.to('.hero .wrap',{y:-70,opacity:.15,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom 20%',scrub:true}});
-['#storyCv','#insideCv'].forEach(id=>gsap.fromTo(id,{scale:1.1},{scale:1,ease:'none',scrollTrigger:{trigger:id.replace('Cv',''),start:'top bottom',end:'top top',scrub:true}}));
 /* word reveals */
 qa('.modules h2,.value h2,.final h2').forEach(h=>{
   const txt=h.textContent.trim();h.setAttribute('aria-label',txt);h.innerHTML=txt.split(/\s+/).map(w=>'<span class="w" aria-hidden="true"><span>'+w+'</span></span>').join(' ');
@@ -51,11 +47,12 @@ qa('.stats b').forEach(b=>{
 gsap.from('.stats>div',{y:30,opacity:0,stagger:.1,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.stats',start:'top 85%'}});
 if(!fine)return;
 document.body.classList.add('fine');
+gsap.set('.rpar',{scale:1.06});
 /* cursor */
 const dot=document.createElement('div'),ring=document.createElement('div');dot.className='cur';ring.className='cur-r';document.body.append(dot,ring);
 const dx=gsap.quickTo(dot,'x',{duration:.08}),dy=gsap.quickTo(dot,'y',{duration:.08}),rx=gsap.quickTo(ring,'x',{duration:.45,ease:'power3'}),ry=gsap.quickTo(ring,'y',{duration:.45,ease:'power3'});
-const hx=gsap.quickTo('.hero .wrap','x',{duration:1,ease:'power3'}),hy=gsap.quickTo('.hero .wrap','y',{duration:1,ease:'power3'}),cx=gsap.quickTo('#heroCv','x',{duration:1.2,ease:'power3'}),cy=gsap.quickTo('#heroCv','y',{duration:1.2,ease:'power3'});
-const glow=document.createElement('div');glow.className='glow';q('.hero').appendChild(glow);
+const hx=gsap.quickTo('.hero-copy','x',{duration:1,ease:'power3'}),hy=gsap.quickTo('.hero-copy','y',{duration:1,ease:'power3'}),cx=gsap.quickTo('.rpar','x',{duration:1.2,ease:'power3'}),cy=gsap.quickTo('.rpar','y',{duration:1.2,ease:'power3'});
+const glow=document.createElement('div');glow.className='glow';q('#rstage').appendChild(glow);
 const gx=gsap.quickTo(glow,'x',{duration:.6,ease:'power3'}),gy=gsap.quickTo(glow,'y',{duration:.6,ease:'power3'});
 let shown=false;
 addEventListener('mousemove',e=>{
@@ -63,7 +60,7 @@ addEventListener('mousemove',e=>{
   dx(e.clientX);dy(e.clientY);rx(e.clientX);ry(e.clientY);
   const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;
   cx(-nx*34);cy(-ny*24);hx(nx*14);hy(ny*10);
-  const r=q('.hero').getBoundingClientRect();gx(e.clientX-r.left);gy(e.clientY-r.top);
+  const r=q('#rstage').getBoundingClientRect();gx(e.clientX-r.left);gy(e.clientY-r.top);
 });
 document.addEventListener('mouseleave',()=>gsap.to([dot,ring],{opacity:0,duration:.2}));
 document.addEventListener('mouseenter',()=>shown&&gsap.to([dot,ring],{opacity:1,duration:.2}));

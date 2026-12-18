@@ -24,37 +24,37 @@
 
 | Section | What it does |
 | --- | --- |
-| **Hero** | Headline, Call Now and WhatsApp buttons, and a navy and yellow building that follows the cursor on desktop. |
-| **Problem** | Three lines of what goes wrong in property deals, answered by one line of what Rudra does. |
-| **Scroll story** | A pinned canvas plays a 66-frame image sequence while five captions walk through a deal, from first consultation to keys in hand. |
-| **Inside every deal** | A second pinned sequence (54 frames) covering verified listings, rentals and investments. |
+| **The ride** | One pinned stage driven by a single scroll timeline: the hero (rotating headline word), the building coming apart into its pieces, a walk through the interior, everything coming back together, then a finale ("We keep every cost and document in the open") with a light line running up the building. |
+| **Ride interface** | A rolling stage counter (01 to 05), a deal rail with a travelling dot and rolling stage name, stage captions, and labels pinned to the finished building. |
 | **Services** | Buying, selling, rentals and investment cards. Each has a WhatsApp enquiry link with a pre-filled message. |
 | **Why Rudra** | Four values and four business stats. |
 | **Contact** | Call, WhatsApp, address and email. |
 
 <p align="center"><img src="assets/readme/divider.svg" alt="" width="100%"></p>
 
-## How the scroll engine works
+## How the ride works
 
 ```mermaid
 flowchart LR
-  A[Scroll position] --> B[ScrollTrigger progress]
+  A[Scroll position] --> B[Timeline 0 to 10]
   B --> C[Eased playhead]
-  C --> D[Current frame + next frame blend]
-  D --> E[Canvas draw]
+  C --> D[Layer opacity, frame, zoom and pan]
+  D --> E[Two canvases, counter, rail, tags]
 ```
 
-- The playhead eases toward the scroll position, and two neighbouring frames are cross-blended, so playback stays smooth even with a limited frame count.
-- Only the hero frame loads first. The remaining frames load in idle-time batches.
-- If you scroll faster than frames load, the nearest loaded frame is shown instead of a blank canvas.
-- On phones the whole building is framed in view instead of cropped, and a lighter frame set is used.
+- One timeline (0 to 10) is mapped to the scroll position. The playhead eases toward it, so playback has a soft lag in both directions.
+- Two canvases are cross-faded: the building frames (assembled, apart, assembled) and the interior frames.
+- Neighbouring frames are cross-blended, and a redraw is skipped when nothing visible changed.
+- Only the assembled hero frame loads first. The rest load in idle batches, and the nearest loaded frame is shown if you scroll faster than they load.
+- Phones get a lighter frame set, and the whole building is framed in view instead of cropped.
+- With reduced motion on, the ride is replaced by a static hero and finale.
 
 ## Performance
 
 | | Desktop | Phone |
 | --- | --- | --- |
-| Scroll story frames | 66 at 1920px, 1.5 MB | 33 at 960px, 0.25 MB |
-| Inside frames | 54 at 1920px, 2.2 MB | 27 at 960px, 0.4 MB |
+| Building frames | 66 at 1920px, 1.5 MB | 33 at 960px, 0.25 MB |
+| Interior frames | 54 at 1920px, 2.2 MB | 27 at 960px, 0.4 MB |
 | GSAP + ScrollTrigger | 115 KB, served from this site | same |
 | Inter (variable font) | 48 KB, served from this site | same |
 
