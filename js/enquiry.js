@@ -1,6 +1,12 @@
 /* Lead form: posts to /api/lead, falls back to a pre-filled WhatsApp message */
 (function () {
   const f = document.getElementById('enq'); if (!f) return;
+  const dlg = document.getElementById('enqd');
+  document.addEventListener('click', e => {
+    const o = e.target.closest('[data-open-enq]');
+    if (o) { e.preventDefault(); if (dlg && dlg.showModal && !dlg.open) { dlg.showModal(); const n = f.querySelector('input[name=name]'); n && n.focus(); } return; }
+    if (e.target.closest('[data-close-enq]') || e.target === dlg) dlg && dlg.close();
+  });
   const st = f.querySelector('.status'), btn = f.querySelector('button[type=submit]');
   const WA = '919574416374';
   const msg = d => 'Hi, I am ' + d.name + ' (' + d.phone + '). I would like to ' + d.intent.toLowerCase() + '.' + (d.message ? ' ' + d.message : '');

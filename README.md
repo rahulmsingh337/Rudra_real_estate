@@ -22,13 +22,15 @@
 
 ## What is in the site
 
-| Section | What it does |
+| Stop on the ride | What you see |
 | --- | --- |
-| **The ride** | One pinned stage driven by a single scroll timeline: the hero (rotating headline word), the building coming apart into its pieces, a walk through the interior, everything coming back together, then a finale ("We keep every cost and document in the open") with a light line running up the building. |
-| **Ride interface** | A rolling stage counter (01 to 05), a deal rail with a travelling dot and rolling stage name, stage captions, and labels pinned to the finished building. |
-| **Services** | Buying, selling, rentals and investment cards. Each has a WhatsApp enquiry link with a pre-filled message. |
-| **Why Rudra** | Four values and four business stats. |
-| **Contact** | Call, WhatsApp, address and email. |
+| **01 Home** | The assembled building, the rotating headline word, Call Now and WhatsApp. |
+| **02 About** | Who Rudra is, with the "10+ years" stat. |
+| **03 to 06 Services** | Buying, selling, rentals and investment, each with a description, a pre-filled WhatsApp enquiry link and a stat. |
+| **07 Why choose us** | Transparency, expertise, integrity and speed, with labels pinned to the finished building. |
+| **08 Contact** | Call, WhatsApp, "Request a call back" (opens the enquiry form), address, phones, email, and a light line up the building. |
+
+The interface follows the elevator-ride template: top bar, main nav (links fly to a stop), a "Your deal" rail with a travelling dot, a rolling stop counter, a stat slot, progress dashes, pinned labels and a blur-in finale. The enquiry form opens in a dialog from "Free consultation", the round button and "Request a call back".
 
 <p align="center"><img src="assets/readme/divider.svg" alt="" width="100%"></p>
 
@@ -55,7 +57,7 @@ flowchart LR
 | --- | --- | --- |
 | Building frames | 66 at 1920px, 1.5 MB | 33 at 960px, 0.25 MB |
 | Interior frames | 54 at 1920px, 2.2 MB | 27 at 960px, 0.4 MB |
-| GSAP + ScrollTrigger | 115 KB, served from this site | same |
+| GSAP | 72 KB, served from this site | same |
 | Inter (variable font) | 48 KB, served from this site | same |
 
 - No third-party requests at runtime. GSAP and Inter are self-hosted.
@@ -75,7 +77,7 @@ js/dynamics.js          cursor, hero parallax, magnetic buttons, marquee, count-
 js/config.js            client-editable content: RERA number, stats, photos
 js/site.js              renders that content
 js/enquiry.js           lead form behaviour
-js/vendor/              GSAP 3.12.5 and ScrollTrigger (self-hosted)
+js/vendor/              GSAP 3.12.5 (self-hosted)
 api/lead.js             lead form endpoint (Vercel function)
 scripts/                photo optimiser
 assets/fonts/           Inter variable, latin subset
@@ -139,7 +141,7 @@ Edit **`js/config.js`**:
 | `address` | Office address shown under "Visit". Empty keeps the default address in index.html. |
 | `rera` | RERA registration number. Empty hides it; filled, it shows under the stats and in the footer. |
 | `stats` | `null` keeps the current figures. Provide verified figures to replace them. |
-| `photos` | Project photos. With 3 or more, a "Projects" gallery appears automatically. Prepare files with `python3 scripts/optimize-photos.py path/to/originals`. See `assets/photos/README.md`. |
+| `photos` | Project photos. With 3 or more, a "Projects" gallery appears below the ride automatically. Prepare files with `python3 scripts/optimize-photos.py path/to/originals`. See `assets/photos/README.md`. |
 
 ## Lead form
 
